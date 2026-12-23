@@ -1,0 +1,21 @@
+name: test
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.4'
+      - run: git clone --depth 1 --branch v2.1.0 https://github.com/ruby/prism vendor/prism
+      # What needs an mruby or the ESP-IDF image is skipped, and says so
+      - run: ruby test/run.rb

@@ -1,0 +1,6 @@
+CONFIG_IDF_EXPERIMENTAL_FEATURES=y
+CONFIG_SPIRAM_SPEED_200M=y
+# ESP-IDF v5.5.4 makes a program for chips of revision 3.1 and later. For an
+# older chip (esptool prints the revision) add these:
+# CONFIG_ESP32P4_SELECTS_REV_LESS_V3=y
+# CONFIG_ESP32P4_REV_MIN_100=y
