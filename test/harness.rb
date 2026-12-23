@@ -8,7 +8,11 @@ module Harness
   GEM = PaotBuild::GEM
   WORK = File.join(PaotBuild::DIR, "test")
   MRUBY = ENV["PAOT_MRUBY"]
-  WARN = %w[-std=gnu11 -Wall -Wextra -Werror -ffp-contract=off].freeze
+  # The two -Wno: gcc 13 warns, once under each name, of a store the check in
+  # front of it has refused (a constant index of INT64_MAX in fuzz600): it
+  # cannot tell that a length is never negative. SAN catches a real one.
+  WARN = %w[-std=gnu11 -Wall -Wextra -Werror -Wno-array-bounds -Wno-stringop-overflow
+            -ffp-contract=off].freeze
   SAN = %w[-fsanitize=address,undefined -fno-sanitize-recover=all].freeze
 
   # One call. args and iv values are Ruby values; an Array or a String is
